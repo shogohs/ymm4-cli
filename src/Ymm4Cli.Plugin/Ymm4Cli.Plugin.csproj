@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <UseWPF>true</UseWPF>
+    <PluginDir>$(YMM4DirPath)\user\plugin\$(MSBuildProjectName)</PluginDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../Protocol.cs" />
+    <EmbeddedResource Include="../Commands-v4.58.json" LogicalName="commands.json" />
+    <Reference Include="YukkuriMovieMaker.Plugin">
+      <HintPath>$(YMM4DirPath)\YukkuriMovieMaker.Plugin.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+  <Target Name="CheckYmm4Dir" BeforeTargets="PrepareForBuild">
+    <Error Condition="'$(YMM4DirPath)' == '' or !Exists('$(YMM4DirPath)\YukkuriMovieMaker.Plugin.dll')"
+           Text="YMM4DirPath に YukkuriMovieMaker.Plugin.dll があるフォルダを指定してください。README.md の導入手順を参照してください。" />
+  </Target>
+  <Target Name="CopyToYmm4" AfterTargets="Build">
+    <MakeDir Directories="$(PluginDir)" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(PluginDir)" />
+  </Target>
+</Project>

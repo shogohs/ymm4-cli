@@ -1,0 +1,1391 @@
+[
+  {
+    "name": "Cut",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "Copy",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "Paste",
+    "parameters": [
+      null,
+      "AddItemCommandParameter"
+    ]
+  },
+  {
+    "name": "Delete",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "Clone",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "DeleteAndMoveAll",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "DeleteAndMoveLayer",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "DeleteTimelineSpace",
+    "parameters": [
+      null,
+      "int"
+    ]
+  },
+  {
+    "name": "DeleteAllLayerSpaces",
+    "parameters": [
+      "Point"
+    ]
+  },
+  {
+    "name": "DeleteAllTimelineSpaces",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "DeleteIsolatedRanges",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "ChangeItemLength",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "ResetItemLength",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "AlignItemsLeft",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "AlignItemsRight",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "AlignItemsCenter",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "AlignItemsHorizontal",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "AlignItemsVertical",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "AlignPositionAndLengthToAboveItem",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "AlignPositionAndLengthToBelowItem",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "AlignHeadToAboveItem",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "AlignTailToAboveItem",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "AlignHeadToBelowItem",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "AlignTailToBelowItem",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "MoveSelectedItemsToLeftFrame",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "MoveSelectedItemsToRightFrame",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "MoveSelectedItemsToUpLayer",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "MoveSelectedItemsToDownLayer",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "MoveSelectedItemsToPreviousSecond",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "MoveSelectedItemsToNextSecond",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "SelectAll",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "SelectRightItems",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "SelectLeftItems",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "SelectRightItemsOfSelectedItems",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "SelectLeftItemsOfSelectedItems",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "SelectRightItemsInLayer",
+    "parameters": [
+      "Point"
+    ]
+  },
+  {
+    "name": "SelectLeftItemsInLayer",
+    "parameters": [
+      "Point"
+    ]
+  },
+  {
+    "name": "SelectUpItem",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "SelectDownItem",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "SelectLeftItem",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "SelectRightItem",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "Group",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "Ungroup",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "ToggleGroup",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "Lock",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "Unlock",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "ToggleLock",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "EnableWaveform",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "DisableWaveform",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "ToggleWaveform",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "ToggleClipping",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "EnableClipping",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "DisableClipping",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "EnableVisibility",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "DisableVisibility",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "ToggleVisibility",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "SplitCurrentPosition",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "SplitCursorPosition",
+    "parameters": [
+      "Point"
+    ]
+  },
+  {
+    "name": "SplitCursorPositionItems",
+    "parameters": [
+      "Point"
+    ]
+  },
+  {
+    "name": "SplitCurrentPositionItems",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "CopyCurrentPositionItems",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "CutCurrentPositionItems",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "DeleteCurrentPositionItems",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "SelectCurrentPositionItems",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "SetToDefaultItem",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "SetToCharacterVoice",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "SetToCharacterJimaku",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "SetToCharacterFace",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "Undo",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "Redo",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "CreateProject",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "OpenProject",
+    "parameters": [
+      null,
+      "string",
+      "string[]"
+    ]
+  },
+  {
+    "name": "CloseProject",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "SaveProject",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "SaveProjectAs",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "OpenScenarioFile",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "OutputExo",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "OutputVideo",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "ReloadPlayer",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "PlayPause",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "Stop",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "Seek",
+    "parameters": [
+      "int",
+      "double",
+      "TimeSpan",
+      "YukkuriMovieMaker.Views.Behaviors.DragBehavior.DragCommandParameter"
+    ]
+  },
+  {
+    "name": "SeekWithoutSnap",
+    "parameters": [
+      "int",
+      "double",
+      "TimeSpan",
+      "YukkuriMovieMaker.Views.Behaviors.DragBehavior.DragCommandParameter"
+    ]
+  },
+  {
+    "name": "SeekToNextFrame",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "SeekToPreviousFrame",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "SeekToStart",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "SeekToEnd",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "SeekToNextEditPoint",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "SeekToPrevEditPoint",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "SeekToNextSecond",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "SeekToPreviousSecond",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "SwitchControlPointVisibility",
+    "parameters": [
+      null,
+      "string",
+      "ControlPointVisibility"
+    ]
+  },
+  {
+    "name": "ToggleRepeat",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "PlaybackRateReset",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "PlaybackRateDown",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "PlaybackRateUp",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "SaveThumbnail",
+    "parameters": [
+      null,
+      "ThumbnailExtension"
+    ]
+  },
+  {
+    "name": "SaveThumbnailToClipboard",
+    "parameters": [
+      null,
+      "ThumbnailExtension"
+    ]
+  },
+  {
+    "name": "SizeUpToolBar",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "SizeDownToolBar",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "MoveToHigherLayer",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "MoveToLowerLayer",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "ZoomInTimeline",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "ZoomOutTimeline",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "ZoomInPreview",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "ZoomOutPreview",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "FitPreviewZoom",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "SizeUpLayer",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "SizeDownLayer",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "ChangeVoiceMode",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "CutLayer",
+    "parameters": [
+      "int"
+    ]
+  },
+  {
+    "name": "CopyLayer",
+    "parameters": [
+      "int"
+    ]
+  },
+  {
+    "name": "PasteLayer",
+    "parameters": [
+      "int"
+    ]
+  },
+  {
+    "name": "SelectLayerItems",
+    "parameters": [
+      "int"
+    ]
+  },
+  {
+    "name": "AddLayer",
+    "parameters": [
+      "int"
+    ]
+  },
+  {
+    "name": "DeleteLayer",
+    "parameters": [
+      "int"
+    ]
+  },
+  {
+    "name": "MoveUpLayer",
+    "parameters": [
+      "int"
+    ]
+  },
+  {
+    "name": "MoveDownLayer",
+    "parameters": [
+      "int"
+    ]
+  },
+  {
+    "name": "ToggleLayerVisibility",
+    "parameters": [
+      "int"
+    ]
+  },
+  {
+    "name": "ResetAllLayerSettings",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "TogglePeakMeterVisibility",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "ToggleLoudnessMeterVisibility",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "DisableOtherLayers",
+    "parameters": [
+      "int"
+    ]
+  },
+  {
+    "name": "EnableAllLayers",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "ChangeCharacter",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "ChangePreviousCharacter",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "ChangeNextCharacter",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "CreateNewCharacter",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "CloneCurrentCharacter",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "LoadCharacterFromProject",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "ExportCharacters",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "DeleteCharacter",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "CloseWindow",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "Exit",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "CreateAppShortcut",
+    "parameters": [
+      "string"
+    ]
+  },
+  {
+    "name": "OpenUri",
+    "parameters": [
+      "string",
+      "Uri"
+    ]
+  },
+  {
+    "name": "RegisterYMMPAssociation",
+    "parameters": [
+      "bool"
+    ]
+  },
+  {
+    "name": "OpenApplicationDirectory",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "OpenUserDirectory",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "OpenPluginDirectory",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "OpenTemporaryDirectory",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "OpenToolWindow",
+    "parameters": [
+      "OpenToolWindowCommandArgs"
+    ]
+  },
+  {
+    "name": "OpenCharacterEditorWindow",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "OpenScenarioWindow",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "OpenResourceWindow",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "OpenDictionaryWindow",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "OpenVideoInfoEditorWindow",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "OpenVerticalLineSettingsWindow",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "OpenLayerSettingEditorWindow",
+    "parameters": [
+      null,
+      "int"
+    ]
+  },
+  {
+    "name": "OpenTemplateEditorWindow",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "OpenAboutWindow",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "OpenSettingWindow",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "OpenFeedbackWindow",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "OpenUpdaterWindow",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "OpenSearchWindow",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "OpenReplaceWindow",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "EnableVerticalLine",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "DisableVerticalLine",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "ToggleVerticalLine",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "AddTimelineSpace",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "AddFileItem",
+    "parameters": [
+      "AddFileItemCommandParameter",
+      "string",
+      "Collections.Generic.IEnumerable<string>",
+      "FileItemGroup.GroupedFile"
+    ]
+  },
+  {
+    "name": "AddTextItem",
+    "parameters": [
+      null,
+      "AddItemCommandParameter"
+    ]
+  },
+  {
+    "name": "AddVideoItem",
+    "parameters": [
+      null,
+      "AddItemCommandParameter"
+    ]
+  },
+  {
+    "name": "AddAudioItem",
+    "parameters": [
+      null,
+      "AddItemCommandParameter"
+    ]
+  },
+  {
+    "name": "AddImageItem",
+    "parameters": [
+      null,
+      "AddItemCommandParameter"
+    ]
+  },
+  {
+    "name": "AddShapeItem",
+    "parameters": [
+      null,
+      "AddItemCommandParameter"
+    ]
+  },
+  {
+    "name": "AddEffectItem",
+    "parameters": [
+      null,
+      "AddItemCommandParameter"
+    ]
+  },
+  {
+    "name": "AddTransitionItem",
+    "parameters": [
+      null,
+      "AddItemCommandParameter"
+    ]
+  },
+  {
+    "name": "AddFrameBufferItem",
+    "parameters": [
+      null,
+      "AddItemCommandParameter"
+    ]
+  },
+  {
+    "name": "AddGroupItem",
+    "parameters": [
+      null,
+      "AddItemCommandParameter"
+    ]
+  },
+  {
+    "name": "AddSceneItem",
+    "parameters": [
+      null,
+      "AddItemCommandParameter"
+    ]
+  },
+  {
+    "name": "ImportTemplate",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "ExportVideoEffectTemplate",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "ExportAudioEffectTemplate",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "RemoveRecentFile",
+    "parameters": [
+      "FileItemGroup.GroupedFile"
+    ]
+  },
+  {
+    "name": "RemoveRecentProject",
+    "parameters": [
+      "RecentFile"
+    ]
+  },
+  {
+    "name": "SeparateVoiceTextToTextItem",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "CreateFaceItemFromVoiceItem",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "MonotonizeSelectedAquesTalkVoice",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "ImportSubtitleFile",
+    "parameters": [
+      null,
+      "string"
+    ]
+  },
+  {
+    "name": "ImportSubtitleFileAsVoiceItem",
+    "parameters": [
+      null,
+      "string"
+    ]
+  },
+  {
+    "name": "AddKeyFrame",
+    "parameters": [
+      "Point"
+    ]
+  },
+  {
+    "name": "RemoveKeyFrame",
+    "parameters": [
+      "Point"
+    ]
+  },
+  {
+    "name": "AddKeyFrameAtCurrentFrame",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "RemoveKeyFrameAtCurrentFrame",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "AddKeyFrameAtCursorPosition",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "RemoveKeyFrameAtCursorPosition",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "DistributeKeyFramesEvenly",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "SplitAtKeyFrame",
+    "parameters": [
+      null,
+      "Point"
+    ]
+  },
+  {
+    "name": "SplitAtAllKeyFrames",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "AddSymmetricKeyFrames",
+    "parameters": [
+      null,
+      "Point"
+    ]
+  },
+  {
+    "name": "RemoveAllKeyFrames",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "LoadAreaLayoutPreset",
+    "parameters": [
+      "AreaLayoutPresets"
+    ]
+  },
+  {
+    "name": "ResetAllWindowStates",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "ResetUIScale",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "ResetLayout",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "FocusToDefaultPropertyEditor",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "OpenTemplateMenu",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "OpenVoiceTemplateMenu",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "OpenTextTemplateMenu",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "OpenVideoTemplateMenu",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "OpenAudioTemplateMenu",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "OpenImageTemplateMenu",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "OpenShapeTemplateMenu",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "OpenEffectTemplateMenu",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "OpenFrameBufferTemplateMenu",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "OpenGroupTemplateMenu",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "OpenTachieTemplateMenu",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "OpenFaceTemplateMenu",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "ScrollToFrame",
+    "parameters": [
+      "TimeSpan",
+      "int"
+    ]
+  },
+  {
+    "name": "CreateNewWindow",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "CreateNewScene",
+    "parameters": [
+      null,
+      "AvalonDock.Layout.LayoutDocumentPane"
+    ]
+  },
+  {
+    "name": "DeleteScene",
+    "parameters": [
+      null,
+      "Guid"
+    ]
+  },
+  {
+    "name": "RenameScene",
+    "parameters": [
+      null,
+      "Guid"
+    ]
+  },
+  {
+    "name": "MoveSceneLeft",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "MoveSceneRight",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "SelectNextScene",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "SelectPreviousScene",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "OpenScenePreviewWindow",
+    "parameters": [
+      null,
+      "Guid"
+    ]
+  },
+  {
+    "name": "SaveSceneAsTemplate",
+    "parameters": [
+      null,
+      "Guid"
+    ]
+  },
+  {
+    "name": "ExportLogFile",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "SaveLayoutPreset",
+    "parameters": [
+      null
+    ]
+  },
+  {
+    "name": "LoadLayoutPreset",
+    "parameters": [
+      "DockingLayoutPreset"
+    ]
+  },
+  {
+    "name": "DeleteLayoutPreset",
+    "parameters": [
+      "DockingLayoutPreset"
+    ]
+  },
+  {
+    "name": "RenameLayoutPreset",
+    "parameters": [
+      "DockingLayoutPreset"
+    ]
+  }
+]

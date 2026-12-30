@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Ymm4Cli.Plugin/Ymm4Cli.Plugin.csproj" />
+    <Project Path="src/Ymm4Cli/Ymm4Cli.csproj" />
+  </Folder>
+</Solution>

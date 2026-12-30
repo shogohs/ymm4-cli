@@ -1,0 +1,8 @@
+<Project>
+  <Import Project="Directory.Build.local.props" Condition="'$(YMM4DirPath)' == '' and Exists('Directory.Build.local.props')" />
+  <PropertyGroup>
+    <TargetFramework>net11.0-windows</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>ymm4</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="System.CommandLine" Version="3.0.1" />
+    <Compile Include="../Protocol.cs" />
+    <EmbeddedResource Include="../Commands-v4.58.json" LogicalName="commands.json" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,9 @@
+*.log
+.env
+.DS_Store
+*.ymmp
+bin/
+obj/
+.vs/
+/Directory.Build.local.props
+*.user
