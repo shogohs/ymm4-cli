@@ -3,4 +3,7 @@
     <Project Path="src/Ymm4Cli.Plugin/Ymm4Cli.Plugin.csproj" />
     <Project Path="src/Ymm4Cli/Ymm4Cli.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Ymm4Cli.Tests/Ymm4Cli.Tests.csproj" />
+  </Folder>
 </Solution>

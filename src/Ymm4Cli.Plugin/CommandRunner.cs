@@ -9,19 +9,19 @@ namespace Ymm4Cli;
 
 internal static class CommandRunner
 {
-    public static void Execute(Request request, IInputElement target)
+    public static Action Prepare(Request request, IInputElement target)
     {
         if (!CommandSpec.All.TryGetValue(request.Command!, out var spec))
             throw new ArgumentException($"未知のコマンドです: {request.Command}");
 
         var command = Enum.Parse<CommandType>(spec.Name);
         var disabled = $"{spec.Name} は現在の状態では実行できません。";
-        void Run<T>(T value)
+        Action Bind<T>(T value)
         {
             var id = new CommandId<T>(command);
             if (!CommandRegistry.CanExecute(id, value, target))
                 throw new InvalidOperationException(disabled);
-            CommandRegistry.Execute(id, value, target);
+            return () => CommandRegistry.Execute(id, value, target);
         }
 
         var args = request.Arguments;
@@ -36,70 +36,49 @@ internal static class CommandRunner
                     var id = new CommandId<NoParameter>(command);
                     if (!CommandRegistry.CanExecute(id, target))
                         throw new InvalidOperationException(disabled);
-                    CommandRegistry.Execute(id, target);
-                    return;
+                    return () => CommandRegistry.Execute(id, target);
                 case ("int", [var n]) when int.TryParse(n, InvariantCulture, out var i):
-                    Run(i);
-                    return;
+                    return Bind(i);
                 case ("double", [var n]) when double.TryParse(n, NumberStyles.Float, InvariantCulture, out var d) && double.IsFinite(d):
-                    Run(d);
-                    return;
+                    return Bind(d);
                 case ("TimeSpan", [var t]) when t.Contains(':') && TimeSpan.TryParse(t, InvariantCulture, out var time):
-                    Run(time);
-                    return;
+                    return Bind(time);
                 case ("bool", [var b]):
-                    Run(bool.Parse(b));
-                    return;
+                    return Bind(bool.Parse(b));
                 case ("Guid", [var guid]):
-                    Run(Guid.Parse(guid));
-                    return;
+                    return Bind(Guid.Parse(guid));
                 case ("Point", [var x, var y]):
-                    Run(new Point(Number(x), Number(y)));
-                    return;
+                    return Bind(new Point(Number(x), Number(y)));
                 case ("AddItemCommandParameter", [var frame, var layer]):
-                    Run(new AddItemCommandParameter(int.Parse(frame, InvariantCulture), int.Parse(layer, InvariantCulture)));
-                    return;
+                    return Bind(new AddItemCommandParameter(int.Parse(frame, InvariantCulture), int.Parse(layer, InvariantCulture)));
                 case ("string", [var s]):
-                    Run(s);
-                    return;
+                    return Bind(s);
                 case ("string[]", [_, ..]):
-                    Run(args);
-                    return;
+                    return Bind(args);
                 case ("Uri", [var uri]):
-                    Run(new Uri(uri, UriKind.Absolute));
-                    return;
+                    return Bind(new Uri(uri, UriKind.Absolute));
                 case ("Collections.Generic.IEnumerable<string>", [_, ..]):
-                    Run<IEnumerable<string>>(args);
-                    return;
+                    return Bind<IEnumerable<string>>(args);
                 case ("AddFileItemCommandParameter", [var f, var l, var group, _, ..]) when request.Type != null:
                     var files = args[3..].Select(path => new FileItemGroup.GroupedFile(Choice<FileGroupType>(group), path));
-                    Run(new AddFileItemCommandParameter(int.Parse(f, InvariantCulture), int.Parse(l, InvariantCulture), files.ToArray()));
-                    return;
+                    return Bind(new AddFileItemCommandParameter(int.Parse(f, InvariantCulture), int.Parse(l, InvariantCulture), files.ToArray()));
                 case ("FileItemGroup.GroupedFile", [var group, var path]):
-                    Run(new FileItemGroup.GroupedFile(Choice<FileGroupType>(group), path));
-                    return;
+                    return Bind(new FileItemGroup.GroupedFile(Choice<FileGroupType>(group), path));
                 case ("FileItemGroup.GroupedFile", [var path]):
-                    Run(Find(FileSettings.Default.Groups.FileItems.RecentFiles, file => file.Path, path));
-                    return;
+                    return Bind(Find(FileSettings.Default.Groups.FileItems.RecentFiles, file => file.Path, path));
                 case ("RecentFile", [var path]):
-                    Run(Find(FileSettings.Default.Groups.Project.RecentFiles, file => file.Path, path));
-                    return;
+                    return Bind(Find(FileSettings.Default.Groups.Project.RecentFiles, file => file.Path, path));
                 case ("ControlPointVisibility", [var visibility]):
-                    Run(Choice<ControlPointVisibility>(visibility));
-                    return;
+                    return Bind(Choice<ControlPointVisibility>(visibility));
                 case ("AreaLayoutPresets", [var area]):
-                    Run(Choice<AreaLayoutPresets>(area));
-                    return;
+                    return Bind(Choice<AreaLayoutPresets>(area));
                 case ("ThumbnailExtension", [var ext]):
-                    Run(Choice<ThumbnailExtension>(ext));
-                    return;
+                    return Bind(Choice<ThumbnailExtension>(ext));
                 case ("DockingLayoutPreset", [var preset]):
-                    Run(Find(YMMSettings.Default.DockingLayoutPresets, p => p.Name, preset));
-                    return;
+                    return Bind(Find(YMMSettings.Default.DockingLayoutPresets, p => p.Name, preset));
                 case ("OpenToolWindowCommandArgs", [var tool]):
                     var plugin = Find(PluginLoader.ToolPlugins, p => p.Name, tool);
-                    Run(new OpenToolWindowCommandArgs(plugin.ViewModelType));
-                    return;
+                    return Bind(new OpenToolWindowCommandArgs(plugin.ViewModelType));
             }
         }
         throw new ArgumentException($"引数が正しくありません: {spec}");
