@@ -41,8 +41,17 @@ if ($Live) {
     Assert-ExecError 'SeekToStart extra' '引数が正しくありません: SeekToStart'
     & $cli exec Seek --type TimeSpan 00:00:00
     if ($LASTEXITCODE -ne 0) { throw 'TimeSpan seek failed' }
-    & $cli exec Seek 1
+    $response = & $cli run Seek 1 | ConvertFrom-Json
     if ($LASTEXITCODE -ne 0) { throw 'Seek failed' }
+    if ($response.result -ne 'OK' -or $null -eq $response.diff -or
+        $response.diff.added.Count -ne 0 -or $response.diff.removed.Count -ne 0 -or $response.diff.changed.Count -ne 0) {
+        throw 'Seeking should return an empty item diff'
+    }
+    $state = & $cli state | ConvertFrom-Json
+    if ($LASTEXITCODE -ne 0 -or $state.currentFrame -ne 1 -or
+        $state.items -isnot [array] -or $state.selectedItems -isnot [array]) {
+        throw 'Unexpected state after seek'
+    }
     & $cli exec SeekToStart
     if ($LASTEXITCODE -ne 0) { throw 'SeekToStart failed' }
     Assert-ExecError 'SeekToStart' 'SeekToStart は現在の状態では実行できません。'
