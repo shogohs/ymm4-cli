@@ -1,5 +1,4 @@
 using System.CommandLine;
-using System.IO.Pipes;
 using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Text.Json.Serialization;
@@ -7,15 +6,15 @@ using System.Text.Unicode;
 using Ymm4Cli;
 
 var version = new Command("version", "起動中の YMM4 のバージョンを表示");
-version.SetAction(_ => SendAsync(new Request(null, [])));
+version.SetAction(_ => SendAndPrintAsync(new Request(null, [])));
 
 var state = new Command("state", "現在のタイムライン、再生位置、選択中のアイテムを JSON で表示");
-state.SetAction(_ => SendAsync(new Request(Request.StateCommand, [])));
+state.SetAction(_ => SendAndPrintAsync(new Request(Request.StateCommand, [])));
 
 var commands = new Command("commands", "コマンドと引数の型を一覧表示（- は引数なし）");
 commands.SetAction(_ =>
 {
-    foreach (var spec in CommandSpec.All.Values)
+    foreach (var spec in CommandCatalog.All.Values)
         Console.WriteLine(spec);
 });
 
@@ -27,31 +26,23 @@ exec.Aliases.Add("exec");
 exec.SetAction(async result =>
 {
     var command = result.GetRequiredValue(name);
-    if (!CommandSpec.All.ContainsKey(command))
+    if (!CommandCatalog.All.ContainsKey(command))
     {
         Console.Error.WriteLine($"未知のコマンドです: {command}");
         return 1;
     }
-    return await SendAsync(new Request(command, result.GetValue(values) ?? [], result.GetValue(type)));
+    return await SendAndPrintAsync(new Request(command, result.GetValue(values) ?? [], result.GetValue(type)));
 });
 
 var root = new RootCommand("起動中の YMM4 を操作します。") { version, state, commands, exec };
 return await root.Parse(args.Length == 0 ? ["version"] : args).InvokeAsync();
 
-static async Task<int> SendAsync(Request request)
+static async Task<int> SendAndPrintAsync(Request request)
 {
     try
     {
-        using var pipe = new NamedPipeClientStream(".", Request.PipeName, PipeDirection.InOut,
-            PipeOptions.Asynchronous | PipeOptions.CurrentUserOnly);
-        await pipe.ConnectAsync(3000);
-        using var writer = new StreamWriter(pipe, leaveOpen: true) { AutoFlush = true };
-        using var reader = new StreamReader(pipe, leaveOpen: true);
-        writer.WriteLine(JsonSerializer.Serialize(request, CliJson.Default.Request));
-        using var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(10));
-        var line = await reader.ReadLineAsync(deadline.Token);
-        var response = JsonSerializer.Deserialize(line ?? throw new EndOfStreamException(), CliJson.Default.Response);
-        if (response?.Result is not null)
+        var response = await PipeClient.SendAsync(request);
+        if (response.Result is not null)
         {
             var json = new CliJson(new JsonSerializerOptions(JsonSerializerDefaults.Web)
             {
@@ -66,7 +57,7 @@ static async Task<int> SendAsync(Request request)
             });
             return 0;
         }
-        Console.Error.WriteLine(response?.Error ?? "YMM4 からの応答が不正です。");
+        Console.Error.WriteLine(response.Error ?? "YMM4 からの応答が不正です。");
     }
     catch (TimeoutException)
     {

@@ -7,13 +7,10 @@ using static System.Globalization.CultureInfo;
 
 namespace Ymm4Cli;
 
-internal static class CommandRunner
+internal static class CommandBinder
 {
-    public static Action Prepare(Request request, IInputElement target)
+    public static Action Bind(Request request, CommandSpec spec, IInputElement target)
     {
-        if (!CommandSpec.All.TryGetValue(request.Command!, out var spec))
-            throw new ArgumentException($"未知のコマンドです: {request.Command}");
-
         var command = Enum.Parse<CommandType>(spec.Name);
         var disabled = $"{spec.Name} は現在の状態では実行できません。";
         Action Bind<T>(T value)

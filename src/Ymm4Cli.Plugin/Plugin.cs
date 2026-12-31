@@ -3,7 +3,6 @@ using System.IO.Pipes;
 using System.Text.Json;
 using System.Windows;
 using System.Windows.Threading;
-using YukkuriMovieMaker.Commons;
 using YukkuriMovieMaker.Plugin;
 
 namespace Ymm4Cli;
@@ -13,8 +12,13 @@ public sealed class Plugin : IPlugin
     public string Name => "YMM4 CLI";
 
     readonly Dispatcher dispatcher = Application.Current.Dispatcher;
+    readonly RequestHandler requestHandler;
 
-    public Plugin() => _ = Task.Run(ServeAsync);
+    public Plugin()
+    {
+        requestHandler = new(dispatcher);
+        _ = Task.Run(ServeAsync);
+    }
 
     async Task ServeAsync()
     {
@@ -52,47 +56,11 @@ public sealed class Plugin : IPlugin
         try
         {
             var request = JsonSerializer.Deserialize<Request>(line) ?? throw new JsonException();
-            return await dispatcher.InvokeAsync(() => RunAsync(request)).Task.Unwrap();
+            return await dispatcher.InvokeAsync(() => requestHandler.RunAsync(request)).Task.Unwrap();
         }
         catch (Exception ex)
         {
             return new(Error: ex.Message);
         }
-    }
-
-    async Task<Response> RunAsync(Request request)
-    {
-        if (request.Command is null)
-            return new(AppVersion.Current.ToString());
-
-        var window = TimelineReader.MainWindow();
-        const string unavailable = "現在のタイムラインを取得できません。";
-        if (request.Command == Request.StateCommand)
-        {
-            var timeline = TimelineReader.GetTimeline(window);
-            return timeline is null ? new(Error: unavailable) : new("OK", State: TimelineReader.State(timeline));
-        }
-
-        var execute = CommandRunner.Prepare(request, window);
-        var name = CommandSpec.All[request.Command].Name;
-        if (name is "OutputVideo" or "OutputExo" or "OpenProject" or "CloseProject" or "CreateProject"
-            or "SaveProject" or "SaveProjectAs" or "OpenScenarioFile" or "ImportSubtitleFile"
-            or "ImportSubtitleFileAsVoiceItem" or "ExportCharacters" or "ExportLogFile" or "Exit" or "CloseWindow")
-        {
-            _ = dispatcher.InvokeAsync(execute);
-            return new("OK", Reason: "長時間の処理やダイアログを伴うため、実行を予約し、完了を待たずに返しました。");
-        }
-
-        var current = TimelineReader.GetTimeline(window);
-        var before = current is null ? null : TimelineReader.Snapshot(current);
-        execute();
-        await dispatcher.InvokeAsync(() => { }, DispatcherPriority.ApplicationIdle);
-
-        var after = TimelineReader.GetTimeline(window);
-        if (before is null || after is null)
-            return new("OK", Reason: unavailable);
-        if (!ReferenceEquals(current, after))
-            return new("OK", Reason: "実行中にタイムラインが切り替わりました。");
-        return new("OK", Diff: before.CompareTo(TimelineReader.Snapshot(after)));
     }
 }

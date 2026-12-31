@@ -5,6 +5,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="../Protocol.cs" />
+    <Compile Include="../CommandCatalog.cs" />
     <Compile Include="../TimelineState.cs" />
     <EmbeddedResource Include="../Commands-v4.58.json" LogicalName="commands.json" />
     <Reference Include="YukkuriMovieMaker">
