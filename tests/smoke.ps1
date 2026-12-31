@@ -1,8 +1,8 @@
-﻿param([switch]$Live)
+﻿param([switch]$Live, [string]$CliPath = "$PSScriptRoot\..\src\Ymm4Cli\bin\Debug\net11.0-windows\ymm4.exe")
 
 $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $false
-$cli = "$PSScriptRoot\..\src\Ymm4Cli\bin\Debug\net11.0-windows\ymm4.exe"
+$cli = $CliPath
 $catalog = Get-Content "$PSScriptRoot\..\src\Commands-v4.58.json" -Raw -Encoding UTF8 | ConvertFrom-Json
 $list = & $cli commands
 if ($LASTEXITCODE -ne 0 -or (Compare-Object $catalog.name ($list -replace '\s.*$',''))) {
