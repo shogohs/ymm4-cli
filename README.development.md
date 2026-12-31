@@ -38,9 +38,9 @@ YMM4 を起動して、同じ PowerShell で動作を確認します。DLL を�
 `tests\smoke.ps1` は一覧を検証します。
 `-Live` を付けると起動中の YMM4 でバージョン、引数エラー、シーク後の差分と状態を確認し、再生位置を先頭に戻します。
 
-Release の RID 指定発行では ReadyToRun を有効にします。発行版をスモークテストする例:
+`dotnet publish` で Release と RID を指定した場合に ReadyToRun を有効にします。発行版の一覧と ReadyToRun を確認する手順です。
 
 ```powershell
 dotnet publish src/Ymm4Cli/Ymm4Cli.csproj -c Release -r win-x64 --self-contained false -o obj/publish
-./tests/smoke.ps1 -CliPath "$PWD/obj/publish/ymm4.exe"
+./tests/smoke.ps1 -CliPath "$PWD/obj/publish/ymm4.exe" -RequireReadyToRun
 ```

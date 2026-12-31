@@ -1,4 +1,8 @@
-﻿param([switch]$Live, [string]$CliPath = "$PSScriptRoot\..\src\Ymm4Cli\bin\Debug\net11.0-windows\ymm4.exe")
+﻿param(
+    [switch]$Live,
+    [string]$CliPath = "$PSScriptRoot\..\src\Ymm4Cli\bin\Debug\net11.0-windows\ymm4.exe",
+    [switch]$RequireReadyToRun
+)
 
 $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $false
@@ -17,6 +21,12 @@ foreach ($expected in @(
     'ScrollToFrame  TimeSpan | int'
 )) {
     if ($list -cnotcontains $expected) { throw "Command signature mismatch: $expected" }
+}
+
+if ($RequireReadyToRun) {
+    $assembly = [IO.Path]::ChangeExtension((Resolve-Path -LiteralPath $cli).Path, '.dll')
+    dotnet run --file "$PSScriptRoot\VerifyReadyToRun.cs" -- $assembly
+    if ($LASTEXITCODE -ne 0) { throw "ReadyToRun check failed: $assembly" }
 }
 
 function Assert-ExecError($Case, $Expected) {
