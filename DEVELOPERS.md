@@ -36,6 +36,8 @@ dotnet publish src/Ymm4Cli/Ymm4Cli.csproj -c Release -r win-x64 --self-contained
 
 ### 公開せずに検証する
 
+配布ワークフローの手動実行と再実行は、リポジトリオーナーのアカウントで行います。
+
 ワークフローが既定ブランチに入った後、`gh workflow run release.yml --ref main` で手動実行できます。成功した実行から `gh run download <run-id> --name ymm4-cli-win-x64` でプレビュー ZIP を取得できます。
 
 ローカルで同じ ZIP を確認するには、Windows x64、PowerShell 7.4 以降、[global.json](global.json) の .NET SDK、GitHub CLI を用意してリポジトリのルートで実行します。
@@ -53,6 +55,8 @@ gh release download v4.58.0.0 --repo manju-summoner/YukkuriMovieMaker4 `
 ### GitHub Releases に公開する
 
 プレビューを確認したコミットに、未使用の `vX.Y.Z` 形式のタグを付けて push します。タグの数字に先頭ゼロは使いません。GitHub Actions が有効で、公開ジョブに `contents: write` が許可されていることが前提です。
+
+リリースタグはリポジトリオーナーのアカウントで push します。GitHub のタグルールセットで `v[0-9]*` の作成・更新・削除を制限し、オーナーだけを例外に設定します。 [GitHub のタグルール](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets)
 
 ```powershell
 git tag -a v1.2.3 -m 'v1.2.3'
