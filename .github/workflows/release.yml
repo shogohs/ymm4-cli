@@ -1,0 +1,63 @@
+name: Package and release
+
+on:
+  push:
+    tags:
+      - 'v[0-9]+.[0-9]+.[0-9]+'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  package:
+    if: github.event_name == 'workflow_dispatch' || !github.event.deleted
+    runs-on: windows-2025
+    permissions:
+      contents: read
+    outputs:
+      artifact-id: ${{ steps.upload.outputs.artifact-id }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+      - name: Test
+        run: dotnet test tests/Ymm4Cli.Tests -c Release
+      - name: Download YMM4 Lite
+        run: |
+          gh release download v4.58.0.0 --repo manju-summoner/YukkuriMovieMaker4 `
+            --pattern 'YukkuriMovieMaker_v4.58.0.0_Lite.zip' --output "$env:RUNNER_TEMP/ymm4-lite.zip"
+      - name: Build and verify ZIP
+        id: package
+        run: |
+          $version = '0.0.0-preview'
+          if ($env:GITHUB_EVENT_NAME -eq 'push') { $version = $env:GITHUB_REF_NAME.Substring(1) }
+          ./scripts/package-release.ps1 -Ymm4ZipPath "$env:RUNNER_TEMP/ymm4-lite.zip" -Version $version
+          "path=obj/release/ymm4-cli-v$version-win-x64.zip" >> $env:GITHUB_OUTPUT
+      - uses: actions/upload-artifact@v7
+        id: upload
+        with:
+          name: ymm4-cli-win-x64
+          path: ${{ steps.package.outputs.path }}
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+
+  publish:
+    if: github.event_name == 'push' && github.ref_type == 'tag' && !github.event.deleted
+    needs: package
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          artifact-ids: ${{ needs.package.outputs.artifact-id }}
+      - name: Publish the verified ZIP
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" "ymm4-cli-${GITHUB_REF_NAME}-win-x64.zip" \
+            --repo "$GITHUB_REPOSITORY" --verify-tag --title "$GITHUB_REF_NAME" --generate-notes
