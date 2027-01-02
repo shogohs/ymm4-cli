@@ -1,15 +1,15 @@
 ---
 name: ymm4-cli
-description: 起動中のゆっくりMovieMaker4を ymm4 CLI から操作する。タイムラインの再生位置や選択アイテムの確認、素材の配置、YMM4 コマンドによる編集を行うときに使う。
+description: 起動中のゆっくりMovieMaker4を ymm4cli から操作する。タイムラインの再生位置や選択アイテムの確認、素材の配置、YMM4 コマンドによる編集を行うときに使う。
 ---
 
 # YMM4-CLI
 
 ## 接続とコマンドの特定
 
-- Windows 上で、YMM4 プラグインが読み込まれた YMM4 と同じユーザーで CLI を実行する。CLI の場所はユーザーの指定、PATH 上の `ymm4.exe`、リポジトリのビルド先 `src/Ymm4Cli/bin/Debug/net11.0-windows/ymm4.exe` の順に確認する。PowerShell の例ではそのパスを `$ymm4` に設定済みとする。
-- 接続確認は `& $ymm4 version` を使う。CLI やプラグインの導入が必要なら [INSTALL.md](../../../INSTALL.md) を参照する。接続できない場合は YMM4 の起動、プラグインの配置、同じ Windows ユーザーで動いているかを確認する。
-- コマンド名や型が不明なら、起動前でも使える `& $ymm4 commands` の出力を絞る。たとえば `& $ymm4 commands | Select-String '^Seek(\s|$)'` で `Seek` の型を確認できる。`|` は型の選択肢、`-` または型の記載なしは引数なしを表す。複数の型に当てはまる値には `--type` を指定する。型の書式や JSON 出力の詳細は [COMMANDS.md](../../../COMMANDS.md) を参照する。
+- Windows 上で、YMM4 プラグインが読み込まれた YMM4 と同じユーザーで CLI を実行する。CLI は、ユーザー指定のパス、PATH 上の `ymm4cli.exe`、`%LOCALAPPDATA%\Ymm4Cli\cli\ymm4cli.exe`、展開先の `cli\ymm4cli.exe` を確認する。開発リポジトリでは `src/Ymm4Cli/bin/Debug/net11.0-windows/ymm4cli.exe` も確認できる。PowerShell の例では、見つけた実行ファイルの絶対パスを `$ymm4` に設定する。
+- `& $ymm4 version` で接続を確認する。CLI やプラグインが未導入の場合は `ymm4-install` の導入手順を使う。接続できない場合は YMM4 の起動とプラグインの読み込み、CLI を実行するユーザーを確認する。
+- コマンド名や型が不明なら、起動前でも使える `& $ymm4 commands` の出力を絞る。たとえば `& $ymm4 commands | Select-String '^Seek(\s|$)'` で `Seek` の型を確認できる。`|` は型の選択肢、`-` または型の記載なしは引数なしを表す。複数の型に当てはまる値には `--type` を指定する。型の書式と JSON 出力の詳細は同梱の [コマンドリファレンス](references/COMMANDS.md) を読む。開発リポジトリで使う場合はリポジトリ直下の `COMMANDS.md` を参照する。
 
 ## 操作と結果の確認
 

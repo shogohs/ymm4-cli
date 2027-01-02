@@ -1,6 +1,6 @@
 ﻿param(
     [switch]$Live,
-    [string]$CliPath = "$PSScriptRoot\..\src\Ymm4Cli\bin\Debug\net11.0-windows\ymm4.exe",
+    [string]$CliPath = "$PSScriptRoot\..\src\Ymm4Cli\bin\Debug\net11.0-windows\ymm4cli.exe",
     [switch]$RequireReadyToRun
 )
 
